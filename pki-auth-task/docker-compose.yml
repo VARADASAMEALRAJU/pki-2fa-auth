@@ -1,0 +1,15 @@
+services:
+  auth-service:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - seed-data:/data
+      - cron-output:/cron
+    environment:
+      - TZ=UTC
+    restart: always
+
+volumes:
+  seed-data:
+  cron-output:
